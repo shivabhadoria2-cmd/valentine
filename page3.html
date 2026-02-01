@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Final Surprise 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle, #ff0066, #ff4da6, #ffd1dc);
+      animation: glowBG 2s infinite alternate;
+    }
+
+    @keyframes glowBG {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.25); }
+    }
+
+    .card {
+      text-align: center;
+      padding: 90px 100px;
+      border-radius: 45px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border: 3px solid rgba(255,255,255,0.3);
+      box-shadow: 0 0 80px rgba(255,0,150,0.7);
+      animation: entry 1.3s ease;
+    }
+
+    @keyframes entry {
+      from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+      to { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 75px;
+      margin: 0;
+      color: white;
+      text-shadow: 0 0 35px yellow, 0 0 70px hotpink;
+    }
+
+    p {
+      font-size: 30px;
+      margin-top: 25px;
+      color: white;
+      text-shadow: 0 0 15px black;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 55px;
+      font-size: 24px;
+      padding: 18px 70px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      font-weight: bold;
+      background: linear-gradient(to right, gold, white);
+      color: crimson;
+      box-shadow: 0 0 40px rgba(255,255,255,0.95);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.2);
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 35px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-130vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Harshita 💖</h1>
+    <p>
+      Tum meri duniya ho 😭❤️<br>
+      My peace, my happiness, my forever person 🫶🔥<br><br>
+      Ab ek last cheez पढ़ो betu 💌
+    </p>
+
+    <button onclick="window.location.href='page4.html'">
+      💌 Open Love Letter
+    </button>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 25 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 180);
+  </script>
+
+</body>
+</html>

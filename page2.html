@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Yayyy Harshita ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #ff007f, #ff4da6, #ffb3d9);
+      animation: bgGlow 3s infinite alternate;
+    }
+
+    @keyframes bgGlow {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.25); }
+    }
+
+    /* BIG CINEMATIC CARD */
+    .card {
+      background: rgba(255,255,255,0.12);
+      border-radius: 40px;
+      padding: 80px 90px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      border: 3px solid rgba(255,255,255,0.35);
+      box-shadow: 0 0 70px rgba(255,0,150,0.6);
+      animation: entry 1.2s ease;
+    }
+
+    @keyframes entry {
+      from { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+      to { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 80px;
+      margin: 0;
+      color: white;
+      text-shadow: 0 0 30px yellow, 0 0 60px hotpink;
+      animation: glowText 1.5s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-top: 25px;
+      color: white;
+      text-shadow: 0 0 15px black;
+    }
+
+    /* SUPER BUTTON */
+    button {
+      margin-top: 55px;
+      font-size: 24px;
+      padding: 18px 65px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      font-weight: bold;
+      background: linear-gradient(to right, gold, white);
+      color: crimson;
+      box-shadow: 0 0 35px rgba(255,255,255,0.9);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.2);
+      background: linear-gradient(to right, white, gold);
+    }
+
+    /* Hearts + Fireworks */
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 30px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-130vh); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      top: -30px;
+      font-size: 22px;
+      animation: fallDown 4s linear infinite;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>YAYYYY 💖💥</h1>
+    <h2>
+      Harshitaaaaa 😭❤️<br>
+      You just made Ayush the happiest boy alive 🫶🔥<br><br>
+      Ab ek FINAL surprise बाकी hai 😈🎁
+    </h2>
+
+    <button onclick="window.location.href='page3.html'">
+      🔥 Click for Next Surprise 💌
+    </button>
+  </div>
+
+  <script>
+    /* Hearts Rain */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 25 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 180);
+
+    /* Sparkles + Fireworks */
+    function createSparkle() {
+      const sp = document.createElement("div");
+      sp.classList.add("sparkle");
+      sp.innerHTML = "✨💥";
+
+      sp.style.left = Math.random() * 100 + "vw";
+      sp.style.fontSize = Math.random() * 15 + 18 + "px";
+
+      document.body.appendChild(sp);
+
+      setTimeout(() => sp.remove(), 4000);
+    }
+    setInterval(createSparkle, 150);
+  </script>
+
+</body>
+</html>
